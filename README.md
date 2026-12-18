@@ -1,3 +1,27 @@
+# EmDash 한국어판
+
+[롭폴드](https://github.com/robfold)가 관리하는 [EmDash](https://github.com/emdash-cms/emdash)의 비공식 한국어판입니다. 이 저장소의 `ko` 브랜치에서 관리자 화면 언어로 한국어를 선택할 수 있습니다. 번역 제안과 검수는 [robfold/emdash-ko](https://github.com/robfold/emdash-ko)에서 받습니다.
+
+## 한국어판 실행하기
+
+Git, Node.js 24 이상, pnpm 11.9.0을 준비하세요. 로컬 데모는 SQLite를 사용합니다.
+
+```sh
+git clone --branch ko --single-branch https://github.com/robfold/emdash.git emdash-korean
+cd emdash-korean
+pnpm install --frozen-lockfile
+pnpm build
+pnpm --filter emdash-demo dev --host localhost
+```
+
+[관리자 화면](http://localhost:4321/_emdash/admin)을 열어 초기 설정을 진행하세요. 다른 포트에서 실행되면 터미널에 나온 주소에 `/_emdash/admin`을 붙이세요. 패스키를 등록할 때와 로그인할 때는 같은 호스트 이름을 사용하세요.
+
+한국어를 우선하는 브라우저에서는 한국어로 시작합니다. 다른 언어로 열리면 관리자 설정에서 **한국어**를 선택하세요. 직접 고른 언어가 브라우저 언어보다 우선합니다. 예제 글, 콘텐츠 언어, 플러그인이 제공하는 문구는 별도입니다.
+
+아래 원본 안내의 설치 명령과 배포 버튼은 공식판을 사용합니다. 한국어판을 실행할 때는 위 명령을 사용하세요.
+
+---
+
 # EmDash
 
 A full-stack TypeScript CMS built on [Astro](https://astro.build/). EmDash takes the ideas that made WordPress dominant -- extensibility, admin UX, a plugin ecosystem -- and rebuilds them on serverless, type-safe foundations. Plugins run in sandboxed Worker isolates, solving the fundamental security problem with WordPress's plugin architecture.

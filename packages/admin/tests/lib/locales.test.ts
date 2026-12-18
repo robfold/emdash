@@ -107,6 +107,15 @@ describe("resolveLocale", () => {
 		).toBe("de");
 	});
 
+	test("한국어 브라우저에서는 한국어를 표시하고 직접 선택한 언어를 우선한다", () => {
+		const headers = { "accept-language": "ko-KR,ko;q=0.9,en;q=0.8" };
+		expect(resolveLocale(makeRequest(headers))).toBe("ko");
+		expect(resolveLocale(makeRequest({ ...headers, cookie: "emdash-locale=en" }))).toBe("en");
+		expect(
+			resolveLocale(makeRequest({ "accept-language": "en", cookie: "emdash-locale=ko" })),
+		).toBe("ko");
+	});
+
 	// Accept-Language exact match
 	test("matches exact accept-language tag", () => {
 		expect(resolveLocale(makeRequest({ "accept-language": "de" }))).toBe("de");

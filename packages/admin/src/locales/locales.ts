@@ -209,7 +209,7 @@ export const LOCALES: LocaleDefinition[] = [
 	{
 		code: "ko",
 		label: "한국어",
-		enabled: false,
+		enabled: true,
 		dateLocale: () => import("react-day-picker/locale/ko").then((m) => m.ko),
 	},
 	// Lithuanian
